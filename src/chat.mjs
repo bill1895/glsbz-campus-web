@@ -46,8 +46,10 @@ export function chatRoom(net){
    const delta=log.scrollHeight-log.scrollTop;
    for(const m of r.items)receive(m,false);
    if(!first||older)earlier.hidden=!r.more;
-   if(!first||delta-log.clientHeight<70&&!older)log.scrollTop=log.scrollHeight;
-   else if(older)log.scrollTop=log.scrollHeight-delta;
+   if(!first||delta-log.clientHeight<70&&!older){
+    log.scrollTop=log.scrollHeight;
+    requestAnimationFrame(()=>{if(log.isConnected)log.scrollTop=log.scrollHeight});
+   }else if(older)log.scrollTop=log.scrollHeight-delta;
   }catch(e){if(log.isConnected)toast(e.message)}
   finally{earlier.disabled=false}
  }

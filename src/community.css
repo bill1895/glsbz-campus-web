@@ -48,7 +48,7 @@
 #panel.chatPanel{width:min(94vw,510px)}
 .chatPanel #content{gap:9px}
 #chatLog{height:clamp(115px,44dvh,470px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px 8px 10px 0}
-#chatLog article{padding:10px 0;overflow-wrap:anywhere;content-visibility:auto}
+#chatLog article{padding:10px 0;overflow-wrap:anywhere}
 #chatLog article+article{border-top:1px solid var(--line)}
 #chatLog article b{color:var(--accent);font-size:13px}
 #chatLog time{margin-left:10px;font-size:11px;color:var(--muted)}

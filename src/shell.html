@@ -25,6 +25,17 @@
   <section class="radar" aria-label="小地图"><button class="radarbtn" data-do="map" title="查看全校地图  M"><canvas id="radar" width="326" height="326"></canvas><span>北</span><i data-i="expand"></i></button>
   </section>
   <div id="mode"><span id="flight" hidden>飞行中</span></div>
+  <aside id="keyGuide" class="glass" aria-label="快捷键说明">
+   <div><span>跳跃 / 飞行</span><span><kbd>Space</kbd><kbd>双击</kbd></span></div>
+   <div><span>飞行升 / 降</span><span><kbd>Space</kbd><kbd>Shift</kbd></span></div>
+   <div><span>切换人称</span><span><kbd>V</kbd><kbd>F5</kbd></span></div>
+   <div><span>进入涂鸦</span><span><kbd>G</kbd></span></div>
+   <div class="inkHint"><span>涂鸦撤回 / 重做</span><span><kbd>Ctrl+Z</kbd><kbd>Ctrl+Y</kbd></span></div>
+   <div><span>场景放大</span><span><kbd>Alt+滚轮</kbd></span></div>
+   <div><span>还原 / 段落缩放</span><span><kbd>中键</kbd><kbd>+</kbd><kbd>-</kbd><kbd>0</kbd></span></div>
+   <div><span>显隐界面</span><span><kbd>H</kbd></span></div>
+   <div><span>全屏 / 回校门</span><span><kbd>F</kbd><kbd>R</kbd></span></div>
+  </aside>
   <nav id="dock" class="glass" aria-label="校园工具">
    <button data-do="map" title="地图  M"><i data-i="map"></i><span>地图</span><kbd>M</kbd></button>
    <button data-do="view" title="第一 / 第三人称  V 或 F5"><i id="eyeIcon" data-i="view"></i><span id="viewtag">第一人称</span><span id="viewShort">视角</span><kbd>V</kbd></button>

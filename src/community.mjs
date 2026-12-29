@@ -67,10 +67,15 @@ export function community({stage,config,net,state,clear,look}){
  }
  $('zoomIn').onclick=()=>zoom(camera.zoom*1.5);$('zoomOut').onclick=()=>zoom(camera.zoom/1.5);zoomLabel.onclick=()=>zoom(1);
  target.addEventListener('wheel',e=>{
-  if(panel.open||e.ctrlKey||state.third&&!drawing)return;
+  if(panel.open||e.ctrlKey||!e.altKey)return;
   e.stopImmediatePropagation();e.preventDefault();
   zoom(camera.zoom*Math.exp(-e.deltaY*(e.deltaMode?.046:.0018)));
  },{capture:true,passive:false});
+ target.addEventListener('mousedown',e=>{
+  if(panel.open||e.button!==1)return;
+  e.preventDefault();zoom(1);
+ });
+ target.addEventListener('auxclick',e=>{if(!panel.open&&e.button===1)e.preventDefault()});
  function reset(){
   cancelAnimationFrame(ghostFrame);ghostFrame=0;cancelAnimationFrame(moving);moving=0;gesture=null;wall.cancel();pinch=null;fingers.clear();
  }
