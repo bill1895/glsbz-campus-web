@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#153e3e"><meta name="description" content="在线漫游桂林市第十八中学横塘校区的三维校园。">
+<title>桂林十八中 3D 校园</title>
+<link rel="icon" href="/mark.svg?v=crest2" type="image/svg+xml">
+<link rel="license" href="/credits.txt"><link rel="stylesheet" href="/style.css"><script type="module" src="/main.js"></script></head>
+<body>
+<main id="play" aria-label="桂林十八中虚拟校园">
+ <canvas id="campus" tabindex="0" aria-label="校园三维视图。按 WASD 移动，单击视图开始用鼠标环顾。"></canvas>
+ <div id="loading">
+  <div class="mist"></div><div class="intro">
+   <h1 class="ez"><img src="/mark.svg?v=crest2" alt="校徽"><span>桂林市第十八中学</span></h1>
+   <div class="loadfoot"><span id="phase">正在准备校园</span><strong id="percent">0%</strong></div><progress max="100" id="progress" value="0"></progress>
+   <button class="primary" id="retry" hidden>重新载入</button>
+  </div>
+ </div>
+ <div id="hud" hidden>
+  <header>
+   <button class="place glass" data-do="map" title="校园地图  M"><img src="/mark.svg?v=crest2" alt=""><span><b>桂林十八中</b><small id="zone">横塘路校门</small></span><i data-i="down"></i></button>
+   <div id="bear"><div id="directions"></div><span id="degree"></span><i></i></div>
+   <div class="topR"><button class="glass chip" data-do="peers" title="在线校友"><em class="dot"></em><span id="online">连接中</span></button><button id="login" aria-label="登录、注册或管理账号" class="glass chip" data-do="account" title="账号"><i data-i="person"></i><span id="username">登录 / 注册</span></button><button id="noticeBell" class="glass rim" data-do="notices" title="校园公告" aria-label="校园公告"><i data-i="bell"></i><em id="noticeDot" hidden></em></button><button class="glass rim" data-do="menu" aria-label="设置与帮助" title="设置与帮助  Esc"><i data-i="menu"></i></button></div>
+  </header>
+  <div class="aim" aria-hidden="true"></div>
+  <section class="radar" aria-label="小地图"><button class="radarbtn" data-do="map" title="查看全校地图  M"><canvas id="radar" width="326" height="326"></canvas><span>北</span><i data-i="expand"></i></button>
+  </section>
+  <div id="mode"><span id="flight" hidden>飞行中</span></div>
+  <nav id="dock" class="glass" aria-label="校园工具">
+   <button data-do="map" title="地图  M"><i data-i="map"></i><span>地图</span><kbd>M</kbd></button>
+   <button data-do="view" title="第一 / 第三人称  V 或 F5"><i id="eyeIcon" data-i="view"></i><span id="viewtag">第一人称</span><span id="viewShort">视角</span><kbd>V</kbd></button>
+   <button data-do="camera" title="拍照  P"><i data-i="camera"></i><span>拍照</span><kbd>P</kbd></button>
+   <button data-do="paint" title="涂鸦  G"><i data-i="brush"></i><span>涂鸦</span><kbd>G</kbd></button>
+   <button data-do="chat" title="公屏聊天  T"><i data-i="chat"></i><span>公屏</span><kbd>T</kbd></button>
+   <button data-do="feedback" title="提交反馈  B"><i data-i="pen"></i><span>反馈</span><kbd>B</kbd></button>
+  </nav>
+  <div class="touchOnly pad" id="joystick"><span id="stick"></span></div>
+  <div class="touchOnly jumpPad"><button class="glass" id="ascend" aria-label="跳跃，连点两次飞行"><i data-i="up"></i></button><button class="glass" id="descend" aria-label="下降或潜行"><i data-i="down"></i></button></div>
+ </div>
+</main>
+<main id="admin" hidden><header class="adminTop"><a href="/" class="brand"><img src="/mark.svg?v=crest2" alt="">桂林十八中 <small>横塘校区</small></a><div><a class="pill" href="/">返回校园</a><button data-do="account" class="pill" id="adminName">登录</button></div></header><section id="desk"></section></main>
+<dialog id="panel" aria-labelledby="title"><div class="modalTop"><h2 id="title"></h2><button data-do="close" class="rim" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请允许本网站运行 JavaScript 以载入三维场景。</noscript>
+</body></html>

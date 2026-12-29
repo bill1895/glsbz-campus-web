@@ -1,0 +1,113 @@
+@import "./admin-art.css";
+/* Owner-only screens. None of these styles load in the 3D application. */
+#admin{background:#f3f6f3;color:#1a3936}
+#admin .adminTop{background:#fff}
+#desk{padding:34px 0 55px;font-variant-numeric:tabular-nums}
+.deskHeader,.reportHead,.reportFoot,.chartTools,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.deskHeader h1{font-size:28px;letter-spacing:.02em}
+.deskHeader .pill{background:white;border:1px solid var(--line);border-radius:11px}
+.deskHeader .pill:hover{background:#e8f4ee}
+.deskHeader #manageNotices{color:#fff;background:var(--accent);border-color:var(--accent)}
+.deskHeader #manageNotices:hover{background:#0c554b}
+.deskTabs{display:flex;align-items:center;gap:32px;margin-top:13px;border-bottom:1px solid #d9e2dd}
+.deskTabs a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-weight:600;padding:14px 2px 12px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none}
+.deskTabs svg{width:18px;height:18px}
+.deskTabs a:hover,.deskTabs [aria-current]{color:var(--accent)}
+.deskTabs [aria-current]{border-color:currentColor}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 18px}
+.metrics.memberStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric,.reportBox{background:white;border-radius:17px;border:1px solid #e0e8e2;box-shadow:0 2px 4px #1c423604}
+.metric{padding:18px 22px;overflow-wrap:anywhere}
+.metric>div{font-size:14px;color:#506961;font-weight:500}
+.metric strong{display:block;color:#163e38;font-size:30px;font-weight:650;line-height:1.3;margin-top:6px}
+.metric:first-child{background:#10675d;border-color:#10675d}
+.metric:first-child strong,.metric:first-child>div{color:#fff}
+.metric:first-child small{color:#bfe2d9}
+.metric small{display:block;margin-top:4px}
+.liveDot,.isHere:before,.isAway:before{content:"";vertical-align:middle;width:7px;height:7px;display:inline-block;border-radius:50%;background:#2bae74;margin:0 7px 2px 0}
+.isHere{color:#11724c}.isAway{color:#71817c}.isAway:before{background:#b5c1bd}
+.reportHead{padding:19px 23px}
+.reportHead h2{font-size:18px}
+.reportHead #matches{font-size:13px;font-weight:400;color:var(--muted)}
+.peopleFilters,.pager>div,.identity,.ranges,.legend{display:flex;align-items:center;gap:10px}
+.peopleFilters select,.nameQuery input[type=search]{font-size:14px;height:39px;width:auto;padding:6px 12px;border-radius:10px}
+.nameQuery{position:relative;display:flex;align-items:center;margin:0}
+.nameQuery svg{position:absolute;left:11px;width:16px;height:16px;color:var(--muted)}
+#userQuery[type=search]{width:214px;padding:6px 10px 6px 34px;border-radius:10px}
+.memberTable{width:100%;text-align:left;border-collapse:collapse;font-size:14px}
+.memberTable td,.memberTable th{padding:14px 20px;border-block:1px solid #ebefeb}
+.memberTable td:first-child,.memberTable th:first-child{padding-left:23px}
+.memberTable th{color:var(--muted);white-space:nowrap;font-size:13px;font-weight:500;padding-block:11px;background:#f7f9f7}
+.memberTable td{white-space:nowrap}
+.memberTable tr:hover td{background:#fafcfa}
+.identity{min-width:116px;white-space:normal;overflow-wrap:anywhere}
+.monogram{flex:none;width:32px;height:32px;border-radius:50%;background:#e6f3ed;color:var(--accent);display:grid;place-items:center;font-weight:600}
+.ownerFlag{font-size:11px;font-style:normal;font-weight:500;background:#fcf0d6;color:#855517;border-radius:6px;white-space:nowrap;padding:2px 6px;margin-left:7px}
+.reportFoot,.pager{color:var(--muted);font-size:13px}
+.reportFoot{margin:14px 3px;flex-wrap:wrap;font-size:12px}
+.pager{padding:15px 23px}
+.pager button{padding:6px 11px;border:1px solid var(--line);border-radius:9px;color:var(--accent);font-weight:500}
+.pager button:disabled{cursor:default;background:transparent}
+.ranges{background:#edf3ef;border-radius:10px;padding:3px;gap:1px}
+.ranges button{color:#546e67;font-size:13px;border-radius:8px;padding:6px 14px;font-weight:500;white-space:nowrap}
+.ranges [aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 4px #20392f14;font-weight:600}
+.waiting{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted);padding:46px 12px}
+.chartTools{margin:0 24px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend{gap:7px}
+.legend i{width:10px;height:10px;background:var(--accent);border-radius:3px}
+#chartDetail{color:#236258;font-weight:500}
+.plot{height:clamp(172px,26vh,310px);margin:35px 32px 52px 65px;position:relative}
+.gridTick{position:absolute;left:0;right:0;height:0;border-top:1px dashed #dde7e0;pointer-events:none}
+.gridTick:first-child{border-top-style:solid}
+.gridTick small{position:absolute;top:-10px;right:calc(100% + 12px)}
+.columns{position:absolute;inset:0;display:flex}
+.colBar{flex:1;display:flex;align-items:end;justify-content:center;position:relative;min-width:0;height:100%;color:var(--accent);touch-action:manipulation}
+.colBar:hover,.colBar:focus-visible{background:#0b745407}
+.barValue{width:65%;max-width:54px;min-height:3px;background:#88bdb0;border-radius:6px 6px 0 0}
+.colBar.unknown .barValue{background:#d9e1de;border-radius:3px;width:40%}
+.colBar:not(.unknown):is([aria-pressed=true],.currentDay,:hover) .barValue{background:var(--accent)}
+.colBar b,.colBar small{position:absolute;white-space:nowrap;font-size:12px}
+.colBar b{margin-bottom:4px;font-weight:600}
+.colBar small{top:calc(100% + 9px)}
+.colBar[aria-pressed=true] small,.colBar.currentDay small{color:var(--accent);font-weight:600}
+@media(max-width:920px){
+ .metric{padding:15px}.metrics{gap:10px}.memberTable td,.memberTable th{padding-inline:11px}
+}
+@media(max-width:800px){
+ .memberTable,.memberTable tbody{display:block}.memberTable thead{display:none}
+ .memberTable tr{display:grid;grid-template-columns:1fr auto;padding:15px 18px;gap:5px;border-bottom:1px solid #ebefeb}
+ .memberTable tr:first-child{border-top:1px solid #ebefeb}
+ .memberTable td,.memberTable td:first-child{padding:0;border:0;font-size:13px}
+ .memberTable tr td[data-name]{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px}
+ .memberTable td[data-name]:before{content:attr(data-name);color:var(--muted)}
+ .memberTable .identity{font-size:15px;margin-bottom:6px}
+ .userStatus{line-height:32px}
+ .metrics.trafficStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reportFoot{gap:5px}
+}
+@media(max-width:630px){
+ #desk{padding-top:20px}.deskHeader h1{font-size:22px}.deskHeader{gap:5px}
+ .deskTabs{gap:0;justify-content:space-between;margin-top:9px}
+ .deskTabs a{font-size:14px;gap:5px}.deskTabs svg{width:16px}
+ .metrics{margin:16px 0 13px;gap:8px}.metric,.reportBox{border-radius:14px}
+ .metric{padding:12px 13px}.metric>div{font-size:13px}.memberStats .metric{padding:12px 10px}
+ .metric strong{font-size:24px}.metric small{font-size:11px}
+ .reportHead{padding:16px;flex-wrap:wrap;gap:10px}.reportHead h2{font-size:16px}
+ .peopleFilters{width:100%;gap:7px}.nameQuery{flex:1;min-width:0}
+ #userQuery[type=search]{width:100%}.peopleFilters select{width:108px;padding-inline:7px}
+ .ranges button{padding:5px 8px;font-size:12px}.chartTools{font-size:12px;margin:0 16px;gap:6px}
+ .plot{margin:30px 23px 42px 42px;height:196px}.colBar small,.gridTick small,.colBar b{font-size:10px}
+ .gridTick small{right:calc(100% + 6px)}.barValue{border-radius:4px 4px 0 0}
+ .pager{padding:12px 14px;gap:4px;font-size:12px}.pager>div{gap:7px}.pager button{padding:5px 8px}
+}
+@media(max-width:380px){
+ .deskTabs a{font-size:13px}.deskHeader h1{font-size:20px}
+ .memberStats .metric>div{font-size:12px}.memberStats .metric{padding:11px 7px}
+ .memberStats .liveDot{display:none}.ranges button{padding-inline:5px}
+}
+/* Keep all five admin sections visible on small screens. */
+@media(max-width:530px){
+ #desk .deskTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch}
+ #desk .deskTabs a{min-width:0;padding:6px 0 7px;flex-direction:column;gap:4px;font-size:clamp(12px,3.55vw,14px);line-height:1.35;min-height:51px}
+ #desk .deskTabs svg{width:17px;height:17px}
+}

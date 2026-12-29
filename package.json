@@ -1,0 +1,35 @@
+{
+  "name": "glsbz-campus-web",
+  "version": "1.2.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "桂林十八中 3D 校园",
+  "homepage": "https://glsbz.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bill1895/glsbz-campus-web.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "setup": "node tools/setup.mjs",
+    "predev": "npm run setup && npm run build",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8790 --persist-to .wrangler/state",
+    "test": "node --test tests/physics.mjs tests/names.mjs tests/usage.mjs tests/art-history.mjs tests/art-groups.mjs tests/mobile-render.mjs",
+    "test:service": "node tests/service.mjs",
+    "pretest:service": "npm run build"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "sharp": "0.35.6",
+    "wrangler": "4.177.0",
+    "ws": "8.23.4",
+    "miniflare": "5.20261217.1"
+  }
+}
