@@ -35,7 +35,7 @@ export default {
    }
    if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
    security(req,env.PUBLIC_HOST);
-   if(url.pathname==='/api/health')return json({ok:true,version:'1.2.1',release});
+   if(url.pathname==='/api/health')return json({ok:true,version:'v1.0',release});
    ensure(env.SITE_SECRET?.length>=48,503,'校园服务尚未设置');
    const room=env.CAMPUS.get(env.CAMPUS.idFromName(dev.test(url.hostname)?'campus-local-v1':'campus-v1'));
    // Never trust client-supplied identity. Forward only original request & platform source IP.
