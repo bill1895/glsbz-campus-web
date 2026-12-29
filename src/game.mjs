@@ -184,7 +184,7 @@ export function game(stage,config) {
   if(social.key(e)||e.metaKey)return;
   const code=e.code;
   if(code==='Escape'){
-   if(!document.pointerLockElement&&performance.now()-lastEscape>200)actions.get('menu')();
+   if(!e.repeat&&!document.pointerLockElement&&performance.now()-lastEscape>80){e.preventDefault();actions.get('menu')()}
    return;
   }
   if(e.ctrlKey&&code==='KeyW')return;

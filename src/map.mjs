@@ -20,10 +20,19 @@ export function maps(config,player,getNet,jump){
   }
   g.fillStyle='#dadcd0';g.fillRect(xmin,-120,536,680);
   for(const [k,color] of Object.entries({junior:'#c1cbbc',site:'#a8c9a7',park:'#94ba8f',asphalt:'#babdb6',paves:'#ebe4cc',north:'#dbd8c2',roads:'#fff8e4',paths:'#f3e6ca',creek:'#61a6b5',water:'#61a6b5',court:'#80b7a3',northcourt:'#91b9a3',pycourt:'#cec8b6',red:'#ca8273'}))draw(layers[k],color);
+  g.save();g.lineCap='round';g.lineWidth=5.48;g.strokeStyle='#ca8273';
+  g.beginPath();g.moveTo(-19.6,94);g.lineTo(-14.95,162);g.stroke();g.restore();
   const track=config.footprints[1];draw([track],'#ce8171','#a65d56');
   const cx=track.reduce((s,p)=>s+p[0],0)/track.length,cy=track.reduce((s,p)=>s+p[1],0)/track.length;
   draw([track.map(([x,y])=>[cx+.814*(x-cx),cy+.9*(y-cy)])],'#8db889','#fae5d4');
-  g.lineWidth=.52;g.strokeStyle='#edf2cf';g.strokeRect(cx-25,cy-46,50,92);g.beginPath();g.arc(cx,cy,6,0,6.3);g.moveTo(cx-25,cy);g.lineTo(cx+25,cy);g.stroke();
+  let bestLen=0,trackAngle=0;
+  for(let i=0;i<track.length;i++){
+   const a=track[i],b=track[(i+1)%track.length],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+   if(len>bestLen){bestLen=len;trackAngle=Math.atan2(dy<0?-dy:dy,dy<0?-dx:dx)-Math.PI/2}
+  }
+  g.save();g.translate(cx,cy);g.rotate(trackAngle);
+  g.lineWidth=.52;g.strokeStyle='#edf2cf';g.strokeRect(-25,-46,50,92);g.beginPath();g.arc(0,0,6,0,6.3);g.moveTo(-25,0);g.lineTo(25,0);g.stroke();
+  g.restore();
   g.save();g.translate(1,-1.6);draw(config.footprints.slice(3),'#7d927e');g.restore();
   for(const b of config.buildings)draw([b.shape],b.id[0]==='N'?'#eac8b5':b.id[0]==='A'?'#ffdcaf':'#f9f1df','#999f91');
   g.lineWidth=1.15;g.strokeStyle='#b19c6f';g.beginPath();g.moveTo(14.2,112.9);g.lineTo(20.4,109.7);g.moveTo(25.6,144.5);g.lineTo(35.2,144.5);g.stroke();
@@ -32,6 +41,19 @@ export function maps(config,player,getNet,jump){
  let visible=radar.clientWidth>0;
  new ResizeObserver(([entry])=>{visible=entry.contentRect.width>0}).observe(radar);
  const spots=config.views;
+ const labels=[
+  ['高三园区',22,369.5,1.06],
+  ['高一、二教学区',3.5,248.5,.98],
+  ['办公楼',-39.6,222.4,.88],
+  ['行政楼',-40.9,194.8,.88],
+  ['科技楼',21.9,192.9,1],
+  ['第一食堂',157.5,233.1,.94],
+  ['宿舍楼区',94.7,180.2,1.02],
+  ['操场',-70.3,112,1.12],
+  ['未名池',25.1,129,1],
+  ['运动场 & 主席台',26.2,57.8,.86],
+  ['体育馆',93.8,79.5,1.04],
+ ];
  let stamp=-300,zone='',updatePlan=null;
  function marker(c,x,y,angle,r){
   c.save();c.translate(x,y);c.rotate(angle);
@@ -93,6 +115,20 @@ export function maps(config,player,getNet,jump){
    ink.setTransform(width/cw,0,0,height/ch,0,0);
    ink.clearRect(0,0,cw,ch);
    const project=(px,py)=>[((px-left)/w-x)*zoom*cw,((top-py)/h-y)*zoom*ch];
+   const base=Math.max(9.5,cw*.027)*Math.pow(zoom,.35);
+   ink.save();ink.textAlign='center';ink.textBaseline='middle';ink.lineJoin='round';ink.lineCap='round';
+   for(const [name,lx,ly,mult] of labels){
+    const [px,py]=project(lx,ly);
+    if(px<-120||px>cw+120||py<-60||py>ch+60)continue;
+    const fs=base*mult;
+    ink.font='600 '+fs.toFixed(1)+'px "PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif';
+    ink.strokeStyle='rgba(252,252,247,.92)';ink.lineWidth=fs*.24;
+    ink.shadowColor='rgba(25,58,57,.14)';ink.shadowBlur=2.5;ink.shadowOffsetY=1;
+    ink.strokeText(name,px,py);
+    ink.shadowColor='transparent';ink.shadowBlur=0;ink.shadowOffsetY=0;
+    ink.fillStyle='#193a39';ink.fillText(name,px,py);
+   }
+   ink.restore();
    drawOthers(ink,project,4.8,1.75,true);
    const self=player();
    marker(ink,...project(self.x,self.y),self.yaw,10.5);

@@ -60,7 +60,7 @@ export function gameTools({account,stage,state,net,pose,paint,changeQuality,rese
    ];
    return '<dl class="gestureHelp">'+gestures.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>';
   }
-  const shortcuts=[['行走','W A S D'],['疾跑','双击并按住W'],['潜行','按住Shift'],['跳跃 / 开关飞行','空格 双击空格'],['飞行时上升 / 下降','空格 Shift'],['切换人称','V F5'],['地图 / 拍照','M P'],['涂鸦 / 撤回','G Ctrl+Z'],['重做','Ctrl+Y Ctrl+Shift+Z'],['公屏聊天','T'],['场景放大 / 缩小 / 复位','+ - 0'],['提交建议','B'],['显示或隐藏界面','H'],['全屏 / 回到校门','F R'],['释放鼠标 / 关闭面板','Esc']];
+  const shortcuts=[['行走','W A S D'],['疾跑','双击并按住W'],['潜行','按住Shift'],['跳跃 / 开关飞行','空格 双击空格'],['飞行时上升 / 下降','空格 Shift'],['切换人称','V F5'],['地图 / 拍照','M P'],['涂鸦 / 撤回','G Ctrl+Z'],['重做','Ctrl+Y Ctrl+Shift+Z'],['公屏聊天','T'],['场景放大 / 还原','Alt+滚轮 按下滚轮'],['场景段落缩放 / 复位','+ - 0'],['提交建议','B'],['显示或隐藏界面','H'],['全屏 / 回到校门','F R'],['释放鼠标 / 打开菜单 / 关闭面板','Esc']];
   return '<p>拖动环顾，第三人称可绕角色旋转，滚轮调节距离。</p><div class="stack" style="gap:7px;margin-top:10px">'+shortcuts.map(([k,v])=>'<div class="keyrow"><span>'+k+'</span><div>'+v.split(' ').map(a=>'<kbd>'+a+'</kbd>').join('')+'</div></div>').join('')+'</div>';
  }
  function menu(){
